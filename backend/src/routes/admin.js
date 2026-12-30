@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import { authenticate, requireRole } from '../middleware/auth.js';
+import * as admin from '../controllers/admin.js';
+const router = Router();
+router.use(authenticate, requireRole('admin'));
+router.get('/complaints', admin.list);
+for (const kind of ['status', 'priority', 'remarks']) router.patch('/complaints/:id/' + kind, admin.change(kind));
+router.get('/dashboard', admin.dashboard);
+router.get('/users', admin.users);
+export default router;

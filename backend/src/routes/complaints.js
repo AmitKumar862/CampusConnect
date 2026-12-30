@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate, requireRole } from '../middleware/auth.js';
+import { upload } from '../middleware/upload.js';
+import * as complaints from '../controllers/complaints.js';
+const router = Router();
+router.use(authenticate);
+router.get('/my', requireRole('student'), complaints.mine);
+router.post('/', requireRole('student'), upload, complaints.create);
+router.get('/:id/image', complaints.image);
+router.get('/:id', complaints.detail);
+router.put('/:id', requireRole('student'), upload, complaints.update);
+router.delete('/:id', requireRole('student'), complaints.remove);
+export default router;

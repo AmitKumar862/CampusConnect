@@ -1,0 +1,23 @@
+{
+  "name": "campusconnect",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "seed": "npm run seed -w backend",
+    "test": "npm run test -w backend",
+    "configure:local": "node scripts/configure-local.cjs",
+    "test:browser": "node scripts/browser-smoke.cjs",
+    "create-admin": "npm run create-admin -w backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "playwright-core": "^1.66.1"
+  }
+}
